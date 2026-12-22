@@ -24,7 +24,7 @@ export class ListaDeTareas {
 
         // this.listaDeTareas.splice(indiceTarea, 1);
 
-        // metodo dos. elimin todos los elementos de un golpe los que cumplan con el filtro (filter)
+        // metodo dos. elimina todos los elementos de un golpe los que cumplan con el filtro (filter)
         this.listaDeTareas = this.listaDeTareas.filter(t => t.id !== tarea.id);
     }
 
