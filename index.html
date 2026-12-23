@@ -1,58 +1,37 @@
 <!DOCTYPE html>
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tareas</title>
+    <title>Lista de tareas</title>
     <link rel="stylesheet" href="./Css/style.css">
-    <link rel="shrotcut icon" type="image/x-icon" href="./Img/miicono.ico">
+    <link rel="shortcut icon" type="image/x-icon" href="./Img/miicono.ico">
     <script type="module" src="./js/main.js"></script>
 </head>
 <body>
-    <div class="contenido">
-        <p><b>Tareas Pendientes</b></p>
+    <main class="contenido">
+        <h1>Tareas pendientes</h1>
 
-        <input type="text" id="inputTarea" name="tarea" placeholder="Agregar una Tarea"/>
-        <button id="agregarTarea" type="submit"><b>+</b></button>
+        <form id="formularioTarea" class="formulario">
+            <label class="sr-only" for="inputTarea">Nueva tarea</label>
+            <input type="text" id="inputTarea" name="tarea" placeholder="Agregar una tarea" maxlength="100" autocomplete="off">
+            <button id="agregarTarea" type="submit" aria-label="Agregar tarea">+</button>
+        </form>
 
-        <span id="sinTareasSpan">No tiene tarea pendientes</span>
+        <div class="controles-lista">
+            <label class="selector-todas">
+                <input type="checkbox" id="selectorMultiple">
+                <span>Marcar todas</span>
+            </label>
+            <span id="contadorTareas" aria-live="polite"></span>
+        </div>
 
-        <table>
-            <tr>
-                <th><input type="checkbox" name="selectorMultiple"id="selectorMultiple"></th>
-                <th>Descripción</th>
-                <th>Acción</th>
-            </tr>
-            <tr>
-                <td colspan="3">
-                    <div class="tareasP">
-                        <input type="checkbox" name="marcarTarea" id="tarea-1">
-                        <label for="tarea-1"><b>Tarea numero 1</b></label>
-                        <button type="reset" class="botonEliminar">x</button>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="3">
-                    <div class="tareasP">
-                        <input type="checkbox" name="marcarTarea" id="tarea-2">
-                        <label for="tarea-2"><b>Tarea numero 2</b></label>
-                        <button type="reset" class="botonEliminar">x</button>
-                    </div>
-                </td>
-            </tr>
-            <tr>
-                <td colspan="3">
-                    <div class="tareasP">
-                        <input type="checkbox" name="marcarTarea" id="tarea-3">
-                        <label for="tarea-3"><b>Tarea numero 3</b></label>
-                        <button type="reset" class="botonEliminar">x</button>
-                    </div>
-                </td>
-            </tr>
-        </table>
-    </div>
+        <ul id="listaTareas" class="lista-tareas" aria-label="Lista de tareas"></ul>
+        <p id="sinTareasSpan" class="estado-vacio">No tienes tareas pendientes</p>
+    </main>
+
     <footer>
-        <img src="./Img/miicono.ico">
+        <img src="./Img/miicono.ico" alt="" aria-hidden="true">
     </footer>
 </body>
 </html>
