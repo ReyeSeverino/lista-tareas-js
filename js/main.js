@@ -1,55 +1,107 @@
-// forma de importar todos los elementos de un fichero de JS.
-import {Tarea, ListaDeTareas, Ejemplo, msg} from './tareas.js';     // forma explisita.
+import { Tarea, ListaDeTareas } from './tareas.js';
 
-// formas de instanciar una class en algunos lenguajes.
-const ejemplo = new Ejemplo.constructor();   // forma explisita.
-
-// formas de aumentar un el valor de una variable contador en uno.
-let contador = undefined;
-contador = new Number(10);
-console.log("El valor del contador es:", contador);
-console.log("El valor del contador se incremento a 1 (forma explisita)");
-contador = contador + 1;    // forma explisita.
-
-console.log("El valor del contador es:", contador);
-
-// En python existe un ZEN que dice lo siguiente.
-// Explisito es mejor que Implisito. (PED 20)
-
-console.log(msg);
-
-const program = new ListaDeTareas();
-
-
-const tarea1 = new Tarea(1,"pendiente", false);
-program.AgregarTarea(tarea1);
-const tarea2 = new Tarea(2,"pendiente2", false);
-program.AgregarTarea(tarea2);
-const tarea3 = new Tarea(3, "hola", false);
-program.AgregarTarea(tarea3);
-const tarea4 = new Tarea(4, "hola mundo", false);
-program.AgregarTarea(tarea4);
-
-// agregando tareas dublicadas
-program.AgregarTarea(tarea2);
-console.log(program.listaDeTareas);
-
-program.EliminarTarea(tarea1);
-console.log(program.listaDeTareas);
-
-program.MarcarTarea(tarea3);
-console.log(program.listaDeTareas);
-
-program.MarcarListaDeTareas();
-console.log(program.listaDeTareas);
-
-const botonAgregar = document.getElementById('agregarTarea');
+const CLAVE_ALMACENAMIENTO = 'lista-tareas-js';
+const formulario = document.getElementById('formularioTarea');
 const input = document.getElementById('inputTarea');
+const lista = document.getElementById('listaTareas');
+const estadoVacio = document.getElementById('sinTareasSpan');
+const contador = document.getElementById('contadorTareas');
+const selectorTodas = document.getElementById('selectorMultiple');
 
-botonAgregar.addEventListener('click', () => {
-  const nombre = input.value.trim();
-  if (!nombre) return;
-  program.AgregarTarea(new Tarea(Date.now(), nombre, false));
-  console.log(program.listaDeTareas);
-  input.value = '';
+function cargarTareas() {
+    try {
+        const datos = JSON.parse(localStorage.getItem(CLAVE_ALMACENAMIENTO));
+        return Array.isArray(datos) ? datos : [];
+    } catch {
+        return [];
+    }
+}
+
+const tareas = new ListaDeTareas(cargarTareas());
+
+function crearId() {
+    if (globalThis.crypto?.randomUUID) {
+        return globalThis.crypto.randomUUID();
+    }
+    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
+}
+
+function guardarTareas() {
+    localStorage.setItem(CLAVE_ALMACENAMIENTO, JSON.stringify(tareas.listaDeTareas));
+}
+
+function renderizarTareas() {
+    lista.replaceChildren();
+
+    for (const tarea of tareas.listaDeTareas) {
+        const elemento = document.createElement('li');
+        elemento.className = 'tarea';
+        if (tarea.completada) elemento.classList.add('completada');
+
+        const casilla = document.createElement('input');
+        casilla.type = 'checkbox';
+        casilla.checked = tarea.completada;
+        casilla.className = 'casilla-tarea';
+        casilla.setAttribute('aria-label', `Marcar "${tarea.nombre}" como ${tarea.completada ? 'pendiente' : 'completada'}`);
+        casilla.dataset.id = tarea.id;
+
+        const nombre = document.createElement('span');
+        nombre.className = 'nombre-tarea';
+        nombre.textContent = tarea.nombre;
+
+        const botonEliminar = document.createElement('button');
+        botonEliminar.type = 'button';
+        botonEliminar.className = 'botonEliminar';
+        botonEliminar.dataset.id = tarea.id;
+        botonEliminar.textContent = 'x';
+        botonEliminar.setAttribute('aria-label', `Eliminar "${tarea.nombre}"`);
+
+        elemento.append(casilla, nombre, botonEliminar);
+        lista.append(elemento);
+    }
+
+    const cantidad = tareas.listaDeTareas.length;
+    const completadas = tareas.listaDeTareas.filter(tarea => tarea.completada).length;
+    estadoVacio.hidden = cantidad > 0;
+    contador.textContent = cantidad === 0
+        ? ''
+        : `${completadas} de ${cantidad} completadas`;
+    selectorTodas.checked = cantidad > 0 && completadas === cantidad;
+    selectorTodas.indeterminate = completadas > 0 && completadas < cantidad;
+    selectorTodas.disabled = cantidad === 0;
+    guardarTareas();
+}
+
+formulario.addEventListener('submit', evento => {
+    evento.preventDefault();
+    const nombre = input.value.trim();
+    if (!nombre) {
+        input.focus();
+        return;
+    }
+
+    tareas.agregarTarea(new Tarea(crearId(), nombre, false));
+    input.value = '';
+    renderizarTareas();
+    input.focus();
 });
+
+lista.addEventListener('change', evento => {
+    if (!evento.target.matches('.casilla-tarea')) return;
+    tareas.marcarTarea(evento.target.dataset.id);
+    renderizarTareas();
+});
+
+lista.addEventListener('click', evento => {
+    const boton = evento.target.closest('.botonEliminar');
+    if (!boton) return;
+    tareas.eliminarTarea(boton.dataset.id);
+    renderizarTareas();
+});
+
+selectorTodas.addEventListener('change', () => {
+    tareas.marcarTodas(selectorTodas.checked);
+    renderizarTareas();
+});
+
+renderizarTareas();

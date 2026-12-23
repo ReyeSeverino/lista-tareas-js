@@ -1,53 +1,43 @@
 export class Tarea {
-    constructor(id, nombre, completada) {
+    constructor(id, nombre, completada = false) {
         this.id = id;
-        this.nombre = nombre;
+        this.nombre = nombre.trim();
         this.completada = completada;
     }
 }
 
-
 export class ListaDeTareas {
-    
-    constructor() {
-        this.listaDeTareas = new Array();
+    constructor(tareas = []) {
+        this.listaDeTareas = tareas
+            .filter(tarea => tarea && typeof tarea.nombre === 'string')
+            .map(tarea => new Tarea(tarea.id, tarea.nombre, Boolean(tarea.completada)));
     }
 
-    AgregarTarea(tarea) {
-        this.listaDeTareas.push(tarea);
-    };
+    agregarTarea(tarea) {
+        const nombre = tarea.nombre.trim();
+        if (!nombre) return false;
 
-    EliminarTarea(tarea) {
-        // metodo uno. elimina uno a uno los elementos
-        // let indiceTarea = this.listaDeTareas.findIndex((t) => t.id === tarea.id);
-        // if (indiceTarea < 0) return;
-
-        // this.listaDeTareas.splice(indiceTarea, 1);
-
-        // metodo dos. elimina todos los elementos de un golpe los que cumplan con el filtro (filter)
-        this.listaDeTareas = this.listaDeTareas.filter(t => t.id !== tarea.id);
+        this.listaDeTareas.push(new Tarea(tarea.id, nombre, tarea.completada));
+        return true;
     }
 
-    MarcarTarea(id) {
-      const tarea = this.listaDeTareas.find(t => t.id === id);
-      if (tarea) {
+    eliminarTarea(id) {
+        const longitudInicial = this.listaDeTareas.length;
+        this.listaDeTareas = this.listaDeTareas.filter(tarea => tarea.id !== id);
+        return this.listaDeTareas.length !== longitudInicial;
+    }
+
+    marcarTarea(id) {
+        const tarea = this.listaDeTareas.find(item => item.id === id);
+        if (!tarea) return false;
+
         tarea.completada = !tarea.completada;
-      }
+        return true;
     }
 
-    MarcarListaDeTareas(tarea) {
-      document.querySelectorAll('div.tareaP > label');
+    marcarTodas(completada) {
+        this.listaDeTareas.forEach(tarea => {
+            tarea.completada = completada;
+        });
     }
 }
-
-export class Ejemplo {
-    constructor() {
-        ImprinMensaje("Soy una instancia de la clase Ejemplo!");
-    }
-}
-
-function ImprinMensaje(msg) {
-    console.log(msg);
-}
-
-export var msg = "Hola por este lado"

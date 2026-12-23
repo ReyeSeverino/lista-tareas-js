@@ -1,84 +1,182 @@
-body{
-    font-size: 32px;
+* {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
     margin: 0;
-    padding: 0;
+    padding: 24px;
     display: flex;
-    background-image: url(../Img/R.jpg);
+    align-items: center;
+    justify-content: center;
+    background: url(../Img/R.jpg) center / cover;
     font-family: 'Courier New', Courier, monospace;
-    height: 100vh;
 }
-.contenido{
+
+.contenido {
+    width: min(540px, 100%);
+    max-height: calc(100vh - 48px);
+    overflow-y: auto;
     background: gainsboro;
-    display: inline-block;
-    width: 540px;
-    margin: auto;
-    padding: 20px;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgb(0 0 0 / 20%);
 }
 
-table{
-    width: 500px;
-    /* border: 2px solid black; */
-}
-
-#inputTarea{
-    font-size: 32px;
+h1 {
+    margin: 0 0 20px;
+    font-size: 28px;
     text-align: center;
-    width: 346px;
-    height: 45px;
-    background: #FFFFFF;
 }
 
-#agregarTarea{
+.formulario {
+    display: grid;
+    grid-template-columns: 1fr 56px;
+    gap: 8px;
+}
+
+#inputTarea {
+    min-width: 0;
+    height: 52px;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    padding: 8px 12px;
+    background: #fff;
+    font: inherit;
+    font-size: 18px;
+}
+
+#inputTarea:focus {
+    outline: none;
+    border-color: #00a3ff;
+}
+
+#agregarTarea {
+    border: 0;
+    border-radius: 8px;
+    background: #00a3ff;
+    color: #fff;
     font-size: 32px;
-    color: #FFFFFF;
-    width: 124px;
-    height: 51px;
-    background: #00A3FF;
-}
-#agregarTarea :hover{
-    font-size: 32px;
-    color: #FFFFFF;
-    width: 124px;
-    height: 51px;
-    background: #00A3FF;
-}
-
-.tareasP {
-    display: inline;
-    width: 331px;
-    height: 60px;
-    background: #FFDD85;
-    border-radius: 25px;
-    padding: 0;
-}
-
-.botonEliminar{
-    font-size: 32px;
-    color: #FFFFFF;
-    width: 124px;
-    background: #FF3B3B;
-    margin: 0;
-    border: 0px;
-    border-radius: 0px 25px 25px 0px;
-}
-
-#sinTareasSpan {
-     display: block; /*NONE */
-}
-
-footer img{
-    width: 50px;
-    height: 50px;
-    position: fixed;
-    bottom: 2rem;
-    right: 2rem;
-}
-
-footer img:hover{
     cursor: pointer;
 }
 
-tr input {
+#agregarTarea:hover {
+    background: #0084ce;
+}
+
+.controles-lista {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 14px;
+}
+
+.selector-todas {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.lista-tareas {
+    display: grid;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tarea {
+    min-height: 60px;
+    display: grid;
+    grid-template-columns: 28px 1fr 52px;
+    align-items: center;
+    gap: 10px;
+    border-radius: 12px;
+    padding: 4px 4px 4px 12px;
+    background: #ffdd85;
+}
+
+.casilla-tarea,
+.selector-todas input {
     width: 20px;
     height: 20px;
+    cursor: pointer;
+}
+
+.nombre-tarea {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    font-weight: bold;
+}
+
+.completada .nombre-tarea {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+.botonEliminar {
+    height: 52px;
+    border: 0;
+    border-radius: 8px;
+    background: #ff3b3b;
+    color: #fff;
+    font: inherit;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.botonEliminar:hover {
+    background: #dc2f2f;
+}
+
+.estado-vacio {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 16px;
+}
+
+.estado-vacio[hidden] {
+    display: none;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+}
+
+footer img {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    width: 50px;
+    height: 50px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    .contenido {
+        max-height: calc(100vh - 24px);
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 22px;
+    }
+
+    .controles-lista {
+        align-items: flex-start;
+        flex-direction: column;
+        justify-content: center;
+        padding: 8px 0;
+    }
 }
